@@ -181,11 +181,11 @@ if(portrait){
  portrait.addEventListener('pointerleave',()=>portrait.classList.remove('is-revealing'));
  portrait.addEventListener('pointerup',e=>{if(e.pointerType==='touch')setTimeout(()=>portrait.classList.remove('is-revealing'),850)});
 }
-const rig=$('#idCardRig'),badge=$('#idCard'),strap=$('#lanyard-strap'),strapShadow=$('#lanyard-shadow'),strapHi=$('#lanyard-highlight'),hook=$('#lanyard-hook'),anchorDot=$('#lanyard-anchor');
+const rig=$('#idCardRig'),badge=$('#idCard'),lanyardSvg=$('.lanyard-svg'),strap=$('#lanyard-strap'),strapShadow=$('#lanyard-shadow'),strapHi=$('#lanyard-highlight'),hook=$('#lanyard-hook'),anchorDot=$('#lanyard-anchor');
 if(rig&&badge){
  let ax=0,ay=0,length=110,angle=-.045,velocity=.0018,dragging=false,rafId=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- const layout=()=>{ax=rig.clientWidth*.78;ay=rig.clientHeight*.055;length=clamp(rig.clientHeight*.27,92,132);draw()};
+ const layout=()=>{lanyardSvg.setAttribute('viewBox','0 0 '+rig.clientWidth+' '+rig.clientHeight);ax=rig.clientWidth*.78;ay=rig.clientHeight*.055;length=clamp(rig.clientHeight*.27,92,132);draw()};
  const draw=()=>{
   const bw=badge.offsetWidth,ex=ax+Math.sin(angle)*length,ey=ay+Math.cos(angle)*length;
   badge.style.left=(ex-bw/2)+'px';badge.style.top=ey+'px';
