@@ -160,7 +160,7 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInters
 $$('.reveal').forEach(el=>reveal.observe(el));
 $$('.projects .project').forEach((el,i)=>el.style.transitionDelay=(i*.07)+'s');
 $('#menu').addEventListener('click',()=>$('#navlinks').classList.toggle('open'));
-$('#navlinks a').forEach(a=>a.addEventListener('click',()=>$('#navlinks').classList.remove('open')));
+$$('#navlinks a').forEach(a=>a.addEventListener('click',()=>$('#navlinks').classList.remove('open')));
 $$('.magnetic').forEach(el=>{el.addEventListener('mousemove',e=>{if(!fine||reduce)return;const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.16}px,${(e.clientY-r.top-r.height/2)*.2}px)`});el.addEventListener('mouseleave',()=>el.style.transform='translate(0,0)')});
 $$('.service').forEach(el=>el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--sx',(e.clientX-r.left)+'px');el.style.setProperty('--sy',(e.clientY-r.top)+'px')}));
 if(!reduce){
